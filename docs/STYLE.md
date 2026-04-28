@@ -29,26 +29,45 @@ components require parameter assignment.
 
 ## Section 3: Output Template Skeleton
 
-The canonical empty `RunScript` body. Copy-paste as the starting point for every new script:
+Every `.cs` file in `templates/` and `projects/living-fibers/` MUST be a full self-contained
+SDK-Mode class. Body-only files break when opened directly in the Rhino 8 Script Editor
+(see Section 3a). Copy-paste this skeleton as the starting point for every new script:
 
 ```csharp
+// lf_<name>_V1 -- one-line purpose
+// Phase XX-YY / REQ-ID
 // ASCII only. No out var. ref object outputs.
-private void RunScript(Curve plan, ref object A, ref object B)
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
+using Grasshopper;
+using Grasshopper.Kernel;
+using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
+
+public class Script_Instance : GH_ScriptInstance
 {
-  // 1. Null guards with defaults
-  if (plan == null) { A = null; B = null; return; }
+  private void RunScript(Curve plan, ref object A, ref object B)
+  {
+    // 1. Null guards with defaults
+    if (plan == null) { A = null; B = null; return; }
 
-  // 2. Build typed locals
-  Curve plan_local = plan.DuplicateCurve();
-  // ... work ...
+    // 2. Build typed locals
+    Curve plan_local = plan.DuplicateCurve();
+    // ... work ...
 
-  // 3. Compute results into typed locals (no boxing yet)
-  Curve result_a = plan_local;
-  double result_b = plan_local.GetLength();
+    // 3. Compute results into typed locals (no boxing yet)
+    Curve result_a = plan_local;
+    double result_b = plan_local.GetLength();
 
-  // --- outputs ---
-  A = (object)result_a;
-  B = (object)result_b;
+    // --- outputs ---
+    A = (object)result_a;
+    B = (object)result_b;
+  }
 }
 ```
 
@@ -58,6 +77,22 @@ Notes on the skeleton:
 - Build all results in typed locals; only box to `object` at the very end in a clearly marked
   `// --- outputs ---` block so the assignment is visually obvious.
 - Never reassign A/B mid-function - assign exactly once at the bottom.
+- Keep all 10 usings even if the script only needs 3 - cost of an unused using is zero,
+  cost of a missing one is a broken paste.
+
+## Section 3a: Why Body-Only Files Are Forbidden
+
+Verified 2026-04-28 on Rhino 8.20+ during Phase 2 smoke test. Files that ship as
+just `private void RunScript(...)` without the `using` block and `Script_Instance`
+class wrapper FAIL when Leo opens them directly in the Rhino 8 Script Editor:
+
+- `CS0106: The modifier 'private' is not valid for this item` (`private` is illegal at top level)
+- `CS0246: type or namespace 'Curve' / 'Point3d' / 'Brep' / 'List<>' / ... could not be found`
+- `CS0103: name 'Math' does not exist in the current context`
+
+The Rhino 8 Script Editor does NOT auto-inject usings for files opened from disk; the
+class wrapper carries them. Source-of-truth: `55_C#_GH_Editor/grasshopper_csharp_learnings.md`
+Section 19, "Important: Always Output Full Class".
 
 ## Section 4: Lint Check (forward-reference)
 
