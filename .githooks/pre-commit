@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Living Fibers GH Plugin pre-commit hook.
+# Installed via: bash scripts/install-hooks.sh
+# Enforces docs/STYLE.md (blocking) and docs/CONTRIBUTING.md .gh size (warn).
+#
+# Lint scope: ONLY staged .cs files inside templates/ or projects/living-fibers/.
+# The test fixtures under scripts/test-fixtures/ intentionally violate STYLE.md
+# and must be excluded from the production lint scope.
+
+set -u
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT" || exit 1
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
+
+# .cs files only inside templates/ or projects/living-fibers/.
+CS_FILES=$(echo "$STAGED" | grep -E '\.cs$' | grep -E '^(templates/|projects/living-fibers/)' || true)
+
+# .gh files anywhere (size warning is fine for fixtures too, but they aren't checked in).
+GH_FILES=$(echo "$STAGED" | grep -E '\.gh$' || true)
+
+if [ -n "$CS_FILES" ]; then
+  # shellcheck disable=SC2086
+  if ! bash scripts/lint-csharp.sh $CS_FILES; then
+    echo ""
+    echo "pre-commit: C# style violations - commit blocked."
+    echo "            Run scripts/lint-csharp.sh on staged files for details,"
+    echo "            or 'git commit --no-verify' if you really know better."
+    exit 1
+  fi
+fi
+
+if [ -n "$GH_FILES" ]; then
+  # shellcheck disable=SC2086
+  bash scripts/check-gh-size.sh $GH_FILES
+fi
+
+exit 0

@@ -1,0 +1,45 @@
+# Architektur-/Design-Binaries
+*.3dm
+*.3dmbak
+*.vwx
+*.dwg
+*.dxf
+*.stp
+*.step
+*.stl
+*.3mf
+*.gcode
+*.exr
+*.hdr
+*.obj
+*.mtl
+*.fbx
+*.afdesign
+*.afpub
+*.ai
+*.psd
+*.indd
+
+# Office-Lock-Dateien
+~$*
+
+# Synology-Sync-Artefakte
+.SynologyWorkingDirectory/
+@eaDir/
+
+# Bereiche, die nicht in Git gehoeren
+08_Renderings/
+07_3D_Druck/
+09_Medien/
+
+# .NET / Grasshopper build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.gha
+
+# Lint fixtures are intentionally checked in (they violate STYLE.md on
+# purpose, for testing scripts/lint-csharp.sh). No transient lint output
+# is generated today; reserve space here if any is added later.
