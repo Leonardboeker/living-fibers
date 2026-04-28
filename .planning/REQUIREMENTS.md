@@ -19,10 +19,10 @@ Requirements für initialen Release (Term-3-Scope: Skript-Pack, kein kompilierte
 
 - [ ] **FORM-01**: User zeichnet beliebige Plan-Kurve in Rhino — Tool akzeptiert offen, geschwungen oder geschlossen
 - [ ] **FORM-02**: `lf_curve_divide_V1` — Plan-Kurve wird in N Samples zerlegt (Parameter: Steps, Domain)
-- [ ] **FORM-03**: `lf_wave_line_V1` — generiert eine vertikale Wellenlinie pro Sample mit Höhe Z, Sinus-Modulation entlang Kurvenparameter t
-- [ ] **FORM-04**: `lf_wave_phase_shift_V1` — produziert zweite, phasenversetzte Wellenlinie für Coffee-Bean-Loft
+- [x] **FORM-03**: `lf_wave_line_V1` — generiert eine vertikale Wellenlinie pro Sample mit Höhe Z, Sinus-Modulation entlang Kurvenparameter t
+- [x] **FORM-04**: `lf_wave_phase_shift_V1` — produziert zweite, phasenversetzte Wellenlinie für Coffee-Bean-Loft
 - [ ] **FORM-05**: Höhe (Z), Frequenz (B), Amplitude/Tiefe sind separate Inputs, jeweils Graph-Mapper-fähig
-- [ ] **FORM-06**: `lf_fin_loft_V1` — loftet die zwei phasenversetzten Wellenlinien zu einem Fin-Surface; Sanity-Check für Twist/Seam
+- [x] **FORM-06**: `lf_fin_loft_V1` — loftet die zwei phasenversetzten Wellenlinien zu einem Fin-Surface; Sanity-Check für Twist/Seam
 - [ ] **FORM-07**: `lf_fin_array_V1` — appliziert Linear Array entlang Plan-Kurve mit Cull-Pattern für gerade/ungerade Lamellen
 - [ ] **FORM-08**: Form-Generierung funktioniert für alle drei Demo-Plan-Kurven: gerade Linie, S-Kurve, Halbkreis/geschlossen
 
