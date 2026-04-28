@@ -23,14 +23,14 @@ Requirements für initialen Release (Term-3-Scope: Skript-Pack, kein kompilierte
 - [x] **FORM-04**: `lf_wave_phase_shift_V1` — produziert zweite, phasenversetzte Wellenlinie für Coffee-Bean-Loft
 - [ ] **FORM-05**: Höhe (Z), Frequenz (B), Amplitude/Tiefe sind separate Inputs, jeweils Graph-Mapper-fähig
 - [x] **FORM-06**: `lf_fin_loft_V1` — loftet die zwei phasenversetzten Wellenlinien zu einem Fin-Surface; Sanity-Check für Twist/Seam
-- [ ] **FORM-07**: `lf_fin_array_V1` — appliziert Linear Array entlang Plan-Kurve mit Cull-Pattern für gerade/ungerade Lamellen
+- [x] **FORM-07**: `lf_fin_array_V1` — appliziert Linear Array entlang Plan-Kurve mit Cull-Pattern für gerade/ungerade Lamellen
 - [ ] **FORM-08**: Form-Generierung funktioniert für alle drei Demo-Plan-Kurven: gerade Linie, S-Kurve, Halbkreis/geschlossen
 
 ### Fin Catalog
 
-- [ ] **CAT-01**: `lf_fin_catalog_V1` — emittiert nummerierte DataTree-Liste aller Fin-Surfaces mit Path-Schema `{fin_index}`
-- [ ] **CAT-02**: Per-Fin-Metadaten werden in parallelen Trees mit identischem Path-Schema geführt (kein Custom-IGH_Goo)
-- [ ] **CAT-03**: Catalog-Komponente macht Indizes als Text-Tags in Rhino-Viewport sichtbar (zum Debuggen)
+- [x] **CAT-01**: `lf_fin_catalog_V1` — emittiert nummerierte DataTree-Liste aller Fin-Surfaces mit Path-Schema `{fin_index}`
+- [x] **CAT-02**: Per-Fin-Metadaten werden in parallelen Trees mit identischem Path-Schema geführt (kein Custom-IGH_Goo)
+- [x] **CAT-03**: Catalog-Komponente macht Indizes als Text-Tags in Rhino-Viewport sichtbar (zum Debuggen)
 
 ### Unroll / Flat Patterns
 

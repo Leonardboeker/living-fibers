@@ -49,7 +49,7 @@ Critical path: 1 -> 2 -> 3 -> 5 -> 6 -> 7. Phase 4 sits off-spine.
 **Plans**: 4 plans
   - [x] 02-01-PLAN.md - Curve sampling + parameter modulation primitives + demo curves (FORM-02, FORM-05 helper, FORM-08 helper)
   - [x] 02-02-PLAN.md - Wave-line + degree-1 V loft + twist sanity check (FORM-03, FORM-04, FORM-06)
-  - [ ] 02-03-PLAN.md - Linear array (sets {fin_index}) + catalog + parallel metadata + viewport tags (FORM-07, CAT-01, CAT-02, CAT-03)
+  - [x] 02-03-PLAN.md - Linear array (sets {fin_index}) + catalog + parallel metadata + viewport tags (FORM-07, CAT-01, CAT-02, CAT-03)
   - [ ] 02-04-PLAN.md - Smoke-test wiring spec + three-curve verification checklist (FORM-01, FORM-08)
 
 ### Phase 3: Unroll + Flat Patterns
