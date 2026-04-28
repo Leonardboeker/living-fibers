@@ -46,7 +46,11 @@ Critical path: 1 -> 2 -> 3 -> 5 -> 6 -> 7. Phase 4 sits off-spine.
   3. Loft sanity-check component flags twisted/invalid fins via runtime warnings (no silent twist downstream)
   4. Fin catalog emits a DataTree of fins with path schema `{fin_index}` and renders numeric ID tags in the Rhino viewport for every fin
   5. Per-fin metadata travels in parallel trees with identical path schema (no custom IGH_Goo)
-**Plans**: TBD
+**Plans**: 4 plans
+  - [ ] 02-01-PLAN.md - Curve sampling + parameter modulation primitives + demo curves (FORM-02, FORM-05 helper, FORM-08 helper)
+  - [ ] 02-02-PLAN.md - Wave-line + degree-1 V loft + twist sanity check (FORM-03, FORM-04, FORM-06)
+  - [ ] 02-03-PLAN.md - Linear array (sets {fin_index}) + catalog + parallel metadata + viewport tags (FORM-07, CAT-01, CAT-02, CAT-03)
+  - [ ] 02-04-PLAN.md - Smoke-test wiring spec + three-curve verification checklist (FORM-01, FORM-08)
 
 ### Phase 3: Unroll + Flat Patterns
 **Goal**: Each fin is flattened to a 2D pattern with visible distortion and kink data; tree path schema preserves fin identity through the unroll.
@@ -109,7 +113,7 @@ Critical path: 1 -> 2 -> 3 -> 5 -> 6 -> 7. Phase 4 sits off-spine.
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Conventions | 0/2 | Planned | - |
-| 2. Form Generation + Fin Catalog | 0/0 | Not started | - |
+| 2. Form Generation + Fin Catalog | 0/4 | Planned | - |
 | 3. Unroll + Flat Patterns | 0/0 | Not started | - |
 | 4. Material Quantification | 0/0 | Not started | - |
 | 5. Curvature Analysis + 3D-to-2D Mapping | 0/0 | Not started | - |
