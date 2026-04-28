@@ -1,0 +1,60 @@
+# State: Living Fibers GH Plugin
+
+**Last updated:** 2026-04-28
+
+## Project Reference
+
+**Core Value:** Eine Plan-Kurve rein -> Toolpaths mit modulierten Geschwindigkeiten raus.
+**Current Focus:** Phase 1 (Foundation + Conventions) - not started
+
+## Current Position
+
+- **Phase:** 1 (Foundation + Conventions)
+- **Plan:** None (planning not started)
+- **Status:** Roadmap created, awaiting `/gsd:plan-phase 1`
+- **Progress:** 0/7 phases complete
+
+```
+[ ][ ][ ][ ][ ][ ][ ]  0% (0/7)
+```
+
+## Performance Metrics
+
+| Metric | Value |
+|--------|-------|
+| Phases planned | 0/7 |
+| Phases completed | 0/7 |
+| Requirements mapped | 38/38 |
+| Requirements validated | 0/38 |
+
+## Accumulated Context
+
+### Key Decisions (from PROJECT.md)
+- Skript-Pack first, .gha plugin later (v2)
+- Plan-curve as the single geometry input (generic by contract)
+- Variation via Graph-Mapper per parameter (familiar GH UX)
+- Form-language ported from `felted pattern base.gh`
+- Curvature->speed mapping is a research hypothesis, validates only via physical felting
+- Robot export deferred (out of v1 scope)
+- Modular: one task = one component (HARD rule)
+
+### Phase Parallelization
+- **Phases 4 and 5 are parallel-safe** (both depend only on Phase 3). Phase 6 needs Phase 5 but not Phase 4.
+
+### Active Todos
+- None (roadmap just created)
+
+### Blockers
+- None
+
+### Open Research Flags (from research/SUMMARY.md)
+- Phase 5: Curvature UV-bridge through unroll transform - architectural risk, may need `/gsd:research-phase` before planning
+- Phase 6: Speed range (mm/s) for IRB 6700 dry-needle felting - empirically unknown, design for tunability
+
+## Session Continuity
+
+**Last session ended:** 2026-04-28 (roadmap creation)
+**Next action:** `/gsd:plan-phase 1` to plan Foundation + Conventions
+
+---
+*State initialized: 2026-04-28 by gsd-roadmapper*
