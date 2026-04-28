@@ -16,6 +16,19 @@
 //
 // ASCII only. ref object outputs. No inline-out-decls. No pattern matching.
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
+using Grasshopper;
+using Grasshopper.Kernel;
+using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
+
+public class Script_Instance : GH_ScriptInstance
+{
 private void RunScript(List<Brep> fins, ref object IsValid, ref object IsTwisted, ref object Areas, ref object Bad)
 {
   // 1. Null guard
@@ -81,4 +94,5 @@ private void RunScript(List<Brep> fins, ref object IsValid, ref object IsTwisted
   IsTwisted = (object)twist_list;
   Areas = (object)area_list;
   Bad = (object)bad_idx;
+}
 }

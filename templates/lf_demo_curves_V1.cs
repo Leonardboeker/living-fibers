@@ -12,6 +12,19 @@
 //
 // Style: see docs/STYLE.md (ASCII only, ref object outputs, no inline-out-decls, no pattern matching).
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
+using Grasshopper;
+using Grasshopper.Kernel;
+using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
+
+public class Script_Instance : GH_ScriptInstance
+{
 private void RunScript(ref object C_straight, ref object C_s, ref object C_closed)
 {
   // 1. Straight line 3000mm along +X
@@ -34,4 +47,5 @@ private void RunScript(ref object C_straight, ref object C_s, ref object C_close
   C_straight = (object)straight;
   C_s = (object)s_curve;
   C_closed = (object)half_curve;
+}
 }

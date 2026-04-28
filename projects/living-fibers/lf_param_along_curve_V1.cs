@@ -15,6 +15,19 @@
 //
 // ASCII only. ref object outputs. No `out`+`var`. No pattern matching.
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
+using Grasshopper;
+using Grasshopper.Kernel;
+using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
+
+public class Script_Instance : GH_ScriptInstance
+{
 private void RunScript(List<double> t_list, List<double> gmap_values, double target_min, double target_max, ref object V)
 {
   // 1. Null / empty guards
@@ -55,4 +68,5 @@ private void RunScript(List<double> t_list, List<double> gmap_values, double tar
 
   // --- outputs ---
   V = (object)result;
+}
 }

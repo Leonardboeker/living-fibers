@@ -19,9 +19,19 @@
 //
 // ASCII only. ref object outputs. No inline-out-decls. No pattern matching.
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
 using Grasshopper;
+using Grasshopper.Kernel;
 using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
 
+public class Script_Instance : GH_ScriptInstance
+{
 private void RunScript(List<Brep> fins, List<bool> cull_pattern, int max_count, ref object F, ref object Idx)
 {
   // 1. Null guard
@@ -54,4 +64,5 @@ private void RunScript(List<Brep> fins, List<bool> cull_pattern, int max_count, 
   // --- outputs ---
   F = (object)tree;
   Idx = (object)idx_list;
+}
 }

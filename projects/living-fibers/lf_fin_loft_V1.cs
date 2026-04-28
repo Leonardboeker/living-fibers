@@ -15,6 +15,19 @@
 //
 // ASCII only. ref object outputs. No inline-out-decls. No pattern matching.
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
+using Grasshopper;
+using Grasshopper.Kernel;
+using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
+
+public class Script_Instance : GH_ScriptInstance
+{
 private void RunScript(List<PolylineCurve> wave_a, List<PolylineCurve> wave_b, ref object F)
 {
   // 1. Null / length guards
@@ -40,4 +53,5 @@ private void RunScript(List<PolylineCurve> wave_a, List<PolylineCurve> wave_b, r
 
   // --- outputs ---
   F = (object)result;
+}
 }

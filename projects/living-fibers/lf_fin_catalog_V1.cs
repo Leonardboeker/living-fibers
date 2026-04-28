@@ -10,9 +10,19 @@
 //
 // ASCII only. ref object outputs. No inline-out-decls. No pattern matching.
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
 using Grasshopper;
+using Grasshopper.Kernel;
 using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
 
+public class Script_Instance : GH_ScriptInstance
+{
 private void RunScript(DataTree<Brep> fin_tree, ref object Cat, ref object Labels, ref object Count)
 {
   // 1. Null guard
@@ -36,4 +46,5 @@ private void RunScript(DataTree<Brep> fin_tree, ref object Cat, ref object Label
   Cat = (object)fin_tree;
   Labels = (object)labels;
   Count = (object)fin_tree.BranchCount;
+}
 }

@@ -12,9 +12,19 @@
 //
 // ASCII only. ref object outputs. No inline-out-decls. No pattern matching.
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
 using Grasshopper;
+using Grasshopper.Kernel;
 using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
 
+public class Script_Instance : GH_ScriptInstance
+{
 private void RunScript(DataTree<Brep> fin_tree, int anchor, ref object T)
 {
   // 1. Null guard
@@ -53,4 +63,5 @@ private void RunScript(DataTree<Brep> fin_tree, int anchor, ref object T)
 
   // --- outputs ---
   T = (object)tree_dots;
+}
 }

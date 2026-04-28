@@ -20,6 +20,19 @@
 //
 // ASCII only. ref object outputs. No inline-out-decls. No pattern matching. No while.
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
+using Grasshopper;
+using Grasshopper.Kernel;
+using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
+
+public class Script_Instance : GH_ScriptInstance
+{
 private void RunScript(List<Point3d> sample_pts, List<Vector3d> tangents, List<double> t_list, List<double> heights, List<double> amps, double freq, int z_steps, double phase, ref object W)
 {
   // 1. Null / length / range guards
@@ -62,4 +75,5 @@ private void RunScript(List<Point3d> sample_pts, List<Vector3d> tangents, List<d
 
   // --- outputs ---
   W = (object)result;
+}
 }

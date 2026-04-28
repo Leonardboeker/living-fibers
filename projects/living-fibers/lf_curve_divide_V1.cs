@@ -11,6 +11,19 @@
 //
 // ASCII only. ref object outputs. No `out`+`var`. No pattern matching.
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using Rhino;
+using Rhino.Geometry;
+using Grasshopper;
+using Grasshopper.Kernel;
+using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Types;
+
+public class Script_Instance : GH_ScriptInstance
+{
 private void RunScript(Curve plan, int count, ref object P, ref object T, ref object N)
 {
   // 1. Null / zero guards with defaults
@@ -48,4 +61,5 @@ private void RunScript(Curve plan, int count, ref object P, ref object T, ref ob
   P = (object)pts_list;
   T = (object)t_list;
   N = (object)tan_list;
+}
 }
