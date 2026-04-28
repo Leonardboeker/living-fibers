@@ -7,7 +7,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Foundation + Conventions** - Style guards, sync conventions, Rhino-version pin, .gh size pre-commit, MACHINE_SETUP.md
+- [x] **Phase 1: Foundation + Conventions** - Style guards, sync conventions, Rhino-version pin, .gh size pre-commit, MACHINE_SETUP.md (completed 2026-04-28)
 - [ ] **Phase 2: Form Generation + Fin Catalog** - Plan-curve to lofted wave-fin family with numbered DataTree catalog
 - [ ] **Phase 3: Unroll + Flat Patterns** - Per-fin flatten with distortion heatmap and kink detection
 - [ ] **Phase 4: Material Quantification** - m^2 calculation, roll-width grouping, cut list (parallel-safe with Phase 5)
