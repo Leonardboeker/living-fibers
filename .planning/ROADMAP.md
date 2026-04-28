@@ -34,7 +34,7 @@ Critical path: 1 -> 2 -> 3 -> 5 -> 6 -> 7. Phase 4 sits off-spine.
   4. A pre-commit check warns when `.gh` files exceed a size threshold (internalized-geometry bloat prevention)
 **Plans**: 2 plans
   - [x] 01-01-PLAN.md - Directory scaffold + STYLE.md + MACHINE_SETUP.md + CONTRIBUTING.md (FOUND-01, FOUND-02, FOUND-03)
-  - [ ] 01-02-PLAN.md - Pre-commit hook with C# style lint + .gh size check (FOUND-04, FOUND-05)
+  - [x] 01-02-PLAN.md - Pre-commit hook with C# style lint + .gh size check (FOUND-04, FOUND-05)
 
 ### Phase 2: Form Generation + Fin Catalog
 **Goal**: User can drive any plan curve into a numbered family of lofted wave-fin surfaces with Graph-Mapper-modulated parameters, inspectable in Rhino viewport.

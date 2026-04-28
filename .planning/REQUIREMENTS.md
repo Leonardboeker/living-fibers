@@ -12,8 +12,8 @@ Requirements für initialen Release (Term-3-Scope: Skript-Pack, kein kompilierte
 - [x] **FOUND-01**: Repo-Konventionen sind dokumentiert (style guide, ASCII-only, `ref object`, kein `out var`, kein Pattern-Matching) als referenzierbare Datei im Projekt
 - [x] **FOUND-02**: Verzeichnis-Struktur steht: `templates/`, `projects/living-fibers/`, `demo/`, `.planning/` — Skripte werden parallel in `templates/` und `projects/living-fibers/` gespeichert
 - [x] **FOUND-03**: `MACHINE_SETUP.md` dokumentiert Rhino-8-Version-Pin und lokale Pfade, sodass Kollaborator:innen das Projekt zum Laufen bringen
-- [ ] **FOUND-04**: Pre-commit-Check für `.gh`-Dateigröße (Internalized-Geometry-Bloat verhindern)
-- [ ] **FOUND-05**: Lint-Skript prüft C#-Style-Regeln (ASCII, keine modernen Features) vor Commit
+- [x] **FOUND-04**: Pre-commit-Check für `.gh`-Dateigröße (Internalized-Geometry-Bloat verhindern)
+- [x] **FOUND-05**: Lint-Skript prüft C#-Style-Regeln (ASCII, keine modernen Features) vor Commit
 
 ### Form Generation
 
