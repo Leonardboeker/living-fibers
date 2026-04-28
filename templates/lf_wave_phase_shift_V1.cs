@@ -1,0 +1,65 @@
+// lf_wave_phase_shift_V1 -- phase-offset vertical sine-modulated wave PolyLineCurve per sample
+// Phase 02-02 / FORM-04
+//
+// GH Inputs:
+//   sample_pts (List<Point3d>)  -- anchor points on plan curve (from lf_curve_divide_V1.P)
+//   tangents   (List<Vector3d>) -- unit tangents per sample (from lf_curve_divide_V1.N)
+//   t_list     (List<double>)   -- t-parameter per sample (from lf_curve_divide_V1.T)
+//   heights    (List<double>)   -- Z-height per sample in mm (from lf_param_along_curve_V1.V)
+//   amps       (List<double>)   -- sine amplitude per sample in mm
+//   freq       (double)         -- sine frequency cycles over one full wave-line height (default 31)
+//   z_steps    (int)            -- vertical subdivisions per wave-line (default 40, must be >= 2*freq Nyquist)
+//   phase      (double)         -- fraction of one full wave period; default 0.5 = half-period offset for coffee-bean loft
+// GH Outputs:
+//   W (List<PolylineCurve>)     -- one phase-offset wave PolyLineCurve per sample, all built same direction (+Z)
+//
+// Construction (identical to lf_wave_line_V1, but with phase term in sine argument):
+//   y_off = amps[i] * sin(2*PI * (freq * t_norm + phase))
+//
+// Seam direction is identical for every wave -> Pitfall #4 alignment by construction.
+//
+// ASCII only. ref object outputs. No inline-out-decls. No pattern matching. No while.
+
+private void RunScript(List<Point3d> sample_pts, List<Vector3d> tangents, List<double> t_list, List<double> heights, List<double> amps, double freq, int z_steps, double phase, ref object W)
+{
+  // 1. Null / length / range guards
+  if (sample_pts == null || tangents == null || t_list == null || heights == null || amps == null) { W = null; return; }
+  int n = sample_pts.Count;
+  if (n == 0 || tangents.Count != n || t_list.Count != n || heights.Count != n || amps.Count != n) { W = null; return; }
+  if (z_steps < 2) { W = null; return; }
+  if (freq <= 0.0) { W = null; return; }
+
+  List<PolylineCurve> result = new List<PolylineCurve>(n);
+
+  for (int i = 0; i < n; i++)
+  {
+    Point3d anchor = sample_pts[i];
+    Vector3d tan = tangents[i];
+    tan.Unitize();
+
+    // Perpendicular axis for sine displacement: rotate tan 90deg around world Z
+    Vector3d perp = new Vector3d(-tan.Y, tan.X, 0.0);
+    perp.Unitize();
+
+    double h = heights[i];
+    double a = amps[i];
+
+    List<Point3d> pts = new List<Point3d>(z_steps + 1);
+    for (int z = 0; z <= z_steps; z++)
+    {
+      double t_norm = ((double)z) / ((double)z_steps);
+      double y_off = a * Math.Sin(2.0 * Math.PI * (freq * t_norm + phase));
+      Point3d p = new Point3d(
+        anchor.X + perp.X * y_off,
+        anchor.Y + perp.Y * y_off,
+        anchor.Z + h * t_norm);
+      pts.Add(p);
+    }
+
+    PolylineCurve plc = new PolylineCurve(pts);
+    result.Add(plc);
+  }
+
+  // --- outputs ---
+  W = (object)result;
+}
