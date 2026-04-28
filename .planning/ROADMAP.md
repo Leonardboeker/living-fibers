@@ -32,7 +32,9 @@ Critical path: 1 -> 2 -> 3 -> 5 -> 6 -> 7. Phase 4 sits off-spine.
   2. The C# style guide (ASCII-only, `ref object`, no `out var`, no pattern matching) is documented as a referenceable file and a lint script flags violations before commit
   3. `templates/`, `projects/living-fibers/`, `demo/` directory structure exists; new scripts get saved into both `templates/` AND `projects/living-fibers/` automatically (or by documented rule)
   4. A pre-commit check warns when `.gh` files exceed a size threshold (internalized-geometry bloat prevention)
-**Plans**: TBD
+**Plans**: 2 plans
+  - [ ] 01-01-PLAN.md - Directory scaffold + STYLE.md + MACHINE_SETUP.md + CONTRIBUTING.md (FOUND-01, FOUND-02, FOUND-03)
+  - [ ] 01-02-PLAN.md - Pre-commit hook with C# style lint + .gh size check (FOUND-04, FOUND-05)
 
 ### Phase 2: Form Generation + Fin Catalog
 **Goal**: User can drive any plan curve into a numbered family of lofted wave-fin surfaces with Graph-Mapper-modulated parameters, inspectable in Rhino viewport.
@@ -106,7 +108,7 @@ Critical path: 1 -> 2 -> 3 -> 5 -> 6 -> 7. Phase 4 sits off-spine.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Conventions | 0/0 | Not started | - |
+| 1. Foundation + Conventions | 0/2 | Planned | - |
 | 2. Form Generation + Fin Catalog | 0/0 | Not started | - |
 | 3. Unroll + Flat Patterns | 0/0 | Not started | - |
 | 4. Material Quantification | 0/0 | Not started | - |
