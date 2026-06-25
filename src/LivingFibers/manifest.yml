@@ -1,0 +1,18 @@
+---
+name: living-fibers
+version: 0.1.0
+authors:
+- Living Fibers (IAAC Group 1)
+description: >
+  Parametric wave-fin geometry for robotic dry needle-felting of Catalan wool.
+  Generates interlocking ribbon surfaces from a single plan curve, morphing through
+  8 animation stages from straight wall to closed dome cocoon.
+url: ""
+keywords:
+- architecture
+- parametric
+- robotic-fabrication
+- wool
+- felting
+- iaac
+- grasshopper

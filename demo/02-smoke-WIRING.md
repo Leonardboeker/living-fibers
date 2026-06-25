@@ -13,7 +13,7 @@ exercises the full form-generation + catalog pipeline on each of the three demo 
 ## Components Used (all Phase 2)
 
 From Plan 02-01:
-- lf_curve_divide_V1      - inputs (plan, count) -> (P, T, N)
+- lf_curve_divide_V1      - inputs (plan, count) -> (P, T, Nx^^)
 - lf_param_along_curve_V1 - inputs (t_list, gmap_values, target_min, target_max) -> (V)
 - lf_demo_curves_V1       - inputs none -> (C_straight, C_s, C_closed)
 

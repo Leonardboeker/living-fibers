@@ -1,115 +1,161 @@
-# 58_Living_Fibers_GH_Plugin
+<div align="center">
 
-> Angelegt am 2026-04-28.
+![Living Fibers Hero](assets/branding/hero.png)
 
-## Plugin development
+# Living Fibers
 
-Grasshopper C# script-pack: Plan-Kurve rein -> modulierte Toolpaths raus. Six-stage pipeline
-(Plan-curve -> Wave-fins -> Unroll -> Material -> Curvature -> Toolpath), built modular so jede
-Zwischenstufe in Grasshopper inspizierbar ist. MVP ist ein Skript-Pack; ein kompiliertes
-`.gha`-Plugin folgt nach Term 3.
+**Parametric Grasshopper plugin for robotic dry needle-felting of Catalan wool.**
 
-### Directory map
+One plan curve in, an interlocking wave-fin dome out — fully animatable from straight wall to closed cocoon.
 
-```
-templates/              - generic reusable C# scripts
-projects/living-fibers/ - project-specific copies (parallel-save)
-demo/                   - demo .gh files (Phase 7)
-assets/                 - plugin-functional assets (icons, manifests)
-docs/                   - conventions
-.planning/              - gsd planning artifacts
-```
+[![Rhino 8](https://img.shields.io/badge/Rhino-8-orange?style=flat-square)](https://www.rhino3d.com/)
+[![Grasshopper](https://img.shields.io/badge/Grasshopper-bundled-green?style=flat-square)](https://www.grasshopper3d.com/)
+[![.NET 4.8](https://img.shields.io/badge/.NET-4.8-512BD4?style=flat-square)](https://dotnet.microsoft.com/)
+[![IAAC MAA](https://img.shields.io/badge/IAAC-MAA%20Term%203-D93939?style=flat-square)](https://iaac.net/)
 
-### Documentation
+<table>
+<tr>
+<td align="center" width="50%">
 
-- C# style guide: `docs/STYLE.md`
-- Machine setup (Rhino 8 pin, junction recovery): `docs/MACHINE_SETUP.md`
-- Contribution rules (parallel-save, versioning): `docs/CONTRIBUTING.md`
+<img src="assets/branding/qr.png" alt="QR code linking to the repo" width="200"/>
 
-Status: Phase 1/7 (Foundation). See `.planning/ROADMAP.md`.
+`github.com/Leonardboeker/living-fibers`
 
----
+</td>
+<td align="left" width="50%">
 
+**Scan to clone, watch the demo, or download the latest release.**
 
-## Projekt-Steckbrief
+Tap a phone camera against the code — it lands on the GitHub page in two seconds. Great for studio reviews and presentations.
 
-- **Auftraggeber:** IAAC / Studio MRAC, Term 3 (2025/2026)
-- **Team:** Brooklyn Edsall, Elias El Asmar, Leonard Elias Böker, Nikolaos Kalaitzidis, Nisanth Anil Menon
-- **Studio-Tutoren:** Edouard Cabay, Pit Siebenaler
-- **Status:** Konzept / Plugin-Setup
-- **Start:** 2026-04-28
-- **Deadline / Aufbau:** Studio Term 3 (Display / Exhibition)
-- **Ort:** IAAC Poble Nou, Barcelona
+</td>
+</tr>
+</table>
 
-## Kurzbeschreibung
-
-Grasshopper-Script-Pack (spaeter Plugin) fuer das Studio-Projekt **"The Living Fibers"** — robotisches Dry-Needle-Felting auf katalanischer Wolle.
-
-Designer zeichnet eine **Grundriss-Kurve** in Rhino. Das Tool generiert daraus eine Reihe vertikaler Wellen-Fins (variabel ueber die Plan-Kurve), entrollt sie zu flachen Filz-Schnittmustern, quantifiziert das benoetigte Filz-Material und erzeugt entlang der Krummungs-Information **Toolpath-Linien mit modulierter Geschwindigkeit** fuer den Roboter — hohe Krummung = langsam = dichte Verfilzung = strukturelle Versteifung.
-
-**Ziel-Roboter:** ABB IRB 6700 (grosse Flaechen, UR zu klein). Robot-Output erfolgt ueber **PRC-Plugin** oder **Robots-ABB**, kommt in einer spaeteren Phase.
-
-## Pipeline-Skizze
-
-```
-Plan-Kurve + Hoehe + Wellen-Parameter
-   |
-   v
-[1] Form-Generator (Wellen-Fins entlang Plan-Kurve, variabel)
-[2] Fin-Katalog (Liste numerierter Einzel-Surfaces)
-[3] Unroll / Flatten (♻ surface_flatten_distortion_V1)
-[4] Material-Quantifizierung (m² Filz, Bounding-Box, Nesting)
-[5] Curvature-Heatmap (♻ surface_curvature_heatmap_V1)
-[6] Toolpath + Speed-Modulation (Speed = f(Krummung))
-[7] Robot-Export ABB IRB 6700 (PRC oder Robots-ABB) — spaetere Phase
-```
-
-## Code-Speicherort
-
-C#-Skripte gehen nach Konvention in:
-
-- `D:\Projekte\SynologyDrive\55_C#_GH_Editor\projects\living-fibers\`
-- gleichzeitig generische Bausteine in `55_C#_GH_Editor\templates\`
-
-Dieser Projektordner (`58_…`) haelt Recherche, Referenzen, Plaene, Renders, Doku und die GSD-`.planning/`.
-
-## Bestehende Bausteine (wiederverwenden)
-
-In `55_C#_GH_Editor\projects\unroll-surfaces\`:
-- `surface_flatten_distortion_V1.cs`
-- `surface_curvature_heatmap_V1.cs`
-- `surface_curvature_mesh_V1..V4.cs`
-- `surface_kink_detect_V1.cs` / `surface_flatten_kink_lines_V1.cs`
-- `curve_dash_pattern_V1..V2.cs`
-
-## Referenzen
-
-- Blog Post: `D:\Projekte\SynologyDrive\#1_Website\Leo Website\IAAC BLOG POSTS\for the website\Robotics for Ecological Buildings - IAAC BLOG.pdf`
-- Form-Studie "Felt It": `01_Recherche\` (Render + technische Zeichnungen)
-
-## Aktueller Stand / Notizen
-
-- 2026-04-28: Projekt angelegt, Briefing in README. Naechster Schritt: `/gsd:new-project` aus diesem Ordner.
-- Offene Fragen fuer GSD-Discovery:
-  1. Form-Sprache der Fins (Sinus / Bezier / Sweep / "Coffee-Bean"-Profil — User zeigt das Original-Script)
-  2. Wie variieren die Fins entlang der Plan-Kurve? (Hoehe, Frequenz, Amplitude, Twist?)
-  3. Wo schneidet der Filz-Vorrat (Bahnbreite, Standard-Rolle)?
+</div>
 
 ---
 
-## Ordnerstruktur
+## What it does
 
-| Ordner | Inhalt |
+Living Fibers turns a single plan curve in Rhino into a family of vertical wave-fin lamellae and lofts them into interlocking ribbon surfaces. Every parameter — base bend, rib bend, cross-section length, bulge, color, transparency — sits on a single master timeline `T ∈ [0..1]` that morphs the structure through 8 smoothstep-eased stages: line → ribs → stations → cross-curves → loft → bulge → bend → closed dome.
+
+Designed for the studio project **Living Fibers** at IAAC Barcelona, MAA/MRAC Term 3 — robotic dry needle-felting on raw Catalan wool with the ABB IRB 6700.
+
+---
+
+## Install
+
+**Requirements:** Rhino 8 (Windows), .NET 4.8 (bundled with Rhino 8).
+
+**Pre-built binary** — fastest:
+
+1. Download `LivingFibers.gha` from the [Releases](../../releases) page.
+2. Drop it into:
+   ```
+   %APPDATA%\Grasshopper\Libraries\
+   ```
+3. Restart Grasshopper. A new **Living Fibers** tab appears in the toolbar.
+
+**Build from source:**
+
+```bash
+git clone https://github.com/Leonardboeker/living-fibers.git
+cd living-fibers/src/LivingFibers
+dotnet build -c Release
+```
+
+The post-build step auto-copies `LivingFibers.gha` to `%APPDATA%\Grasshopper\Libraries\`. Restart Grasshopper.
+
+---
+
+## Pipeline
+
+```
+LF Base  ->  LF Ribs  ->  LF Stations  ->  LF CrossDir  ┐
+                                                         |
+                                                         v
+                                              LF XSec  ->  LF Fins  ->  Custom Preview
+                                                                            ^
+                                              LF Matte (Color x Mix x Trans)|
+              LF Anim  ----> drives all of the above + LF Gate + LF IsoCam
+```
+
+Drop the components from the **Living Fibers** tab in the order above, wire them up, and scrub `MasterT` from 0 to 1.
+
+---
+
+## Components
+
+| Tab | Component | What it does |
+|---|---|---|
+| 01 \| Curve | ![](src/LivingFibers/Icons/LF_Base.png) **LF Base** | Plan curve morphing from straight line to closed circle |
+| 02 \| Ribs | ![](src/LivingFibers/Icons/LF_Ribs.png) **LF Ribs** | 3-point NURBS cantilever ribs from base stations |
+| 02 \| Ribs | ![](src/LivingFibers/Icons/LF_Stations.png) **LF Stations** | Samples each rib into S+1 stations (points + tangents + t) |
+| 03 \| Frames | ![](src/LivingFibers/Icons/LF_CrossDir.png) **LF CrossDir** | Local cross direction per station (Gram-Schmidt on base) |
+| 04 \| Fins | ![](src/LivingFibers/Icons/LF_XSec.png) **LF XSec** | Wavy cross-section curves with spacing-aware length and phase-flip interlock |
+| 04 \| Fins | ![](src/LivingFibers/Icons/LF_Fins.png) **LF Fins** | Lofts per-rib stacks of cross-sections into Brep ribbons |
+| 06 \| Animation | ![](src/LivingFibers/Icons/LF_Anim.png) **LF Anim** | Master `T` driver, 8 smoothstep stages routed to all parameters |
+| 06 \| Animation | ![](src/LivingFibers/Icons/LF_IsoCam.png) **LF IsoCam** | Auto-framing isometric camera that follows the centroid |
+| 06 \| Animation | ![](src/LivingFibers/Icons/LF_Gate.png) **LF Gate** | Pass-through gate: data while `T < threshold`, empty after |
+| 07 \| Display | ![](src/LivingFibers/Icons/LF_Matte.png) **LF Matte** | Two-color matte material with animated mix + transparency |
+
+---
+
+## Animation stages
+
+The `LF Anim` schedule routes `T in [0..1]` through eight equal-length, smoothstep-eased stages:
+
+| T | Stage |
 |---|---|
-| `00_Admin/` | Studio-Briefing, Submission-Texte |
-| `01_Recherche/` | Blog-PDF, Felt-It-Reference, Vorbilder, Felting-Studien |
-| `02_Bestand/` | Materialdaten Wolle, Roboter-Specs ABB IRB 6700 |
-| `03_Entwurf/` | Form-Skizzen, Fin-Profil-Studien |
-| `04_3D_Modelle/` | Aktive Rhino-/GH-Dateien (.3dm, .gh). Alte Versionen → `_archiv/` |
-| `05_Zeichnungen/` | Plaene, Schnitte, Material-Stuecklisten als PDF |
-| `06_Fertigung/` | Schnittmuster (DXF), Robot-Code-Exports |
-| `07_3D_Druck/` | End-Effector-Halterungen, Mounts |
-| `08_Renderings/` | Final-Renderings |
-| `09_Medien/` | Foto/Video Aufbau & Robotic Sessions. **Junction → `E:\Medien\58_Living_Fibers_GH_Plugin\`** |
+| 0.000 - 0.125 | Base curve grows |
+| 0.125 - 0.250 | Ribs distribute |
+| 0.250 - 0.375 | Stations populate |
+| 0.375 - 0.500 | Cross-curves grow |
+| 0.500 - 0.625 | Loft settles (red transparent -> opaque, then fades to sand) |
+| 0.625 - 0.750 | Bulge wave appears |
+| 0.750 - 0.875 | Cantilever Bend A applies |
+| 0.875 - 1.000 | Base rounds to closed dome |
 
-<!-- plugin section added 2026-04-28 -->
+---
+
+## Project context
+
+| | |
+|---|---|
+| **Studio** | IAAC Barcelona, MAA/MRAC, Term 3 (2025/2026) |
+| **Team** | Brooklyn Edsall, Elias El Asmar, Leonard Elias Boeker, Nikolaos Kalaitzidis, Nisanth Anil Menon |
+| **Tutors** | Edouard Cabay, Pit Siebenaler |
+| **Target robot** | ABB IRB 6700 |
+| **Material** | Raw Catalan wool, dry needle-felted |
+| **Output (deferred)** | Toolpaths with curvature-modulated speed via Robot Components |
+
+---
+
+## Repo layout
+
+```
+src/LivingFibers/             C# source, builds to LivingFibers.gha
+  Components/
+    Base/      LF Base
+    Ribs/      LF Ribs, LF Stations
+    Frames/    LF CrossDir
+    Fins/      LF XSec, LF Fins
+    Animation/ LF Anim, LF IsoCam, LF Gate
+    Display/   LF Matte
+  Icons/         24x24 PNG icons (embedded resources)
+  LivingFibers.csproj
+  LivingFibersInfo.cs
+
+templates/                   Reusable C# script snippets
+projects/living-fibers/      Earlier C# Script-component sources
+demo/                        Demo .gh files
+docs/                        Conventions, machine setup
+.planning/                   GSD project planning artifacts
+```
+
+---
+
+## License
+
+Studio project - license TBD before public release.
