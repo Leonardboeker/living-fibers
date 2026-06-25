@@ -102,21 +102,6 @@ Drop the components from the **Living Fibers** tab in the order above, wire them
 
 ---
 
-## Variants
-
-The same component chain produces wildly different forms depending on the base curve and bend parameters. Four examples generated from a single Grasshopper definition:
-
-<table>
-<tr>
-<td align="center" width="25%"><img src="assets/branding/variants/variant_1_straight.png" alt="Straight wall"/><br/><sub><b>Straight wall</b><br/>BaseBend = 0, BendA = 0</sub></td>
-<td align="center" width="25%"><img src="assets/branding/variants/variant_2_quarter_arc.png" alt="90 degree arc"/><br/><sub><b>90 degree arc</b><br/>BaseBend = 0.25</sub></td>
-<td align="center" width="25%"><img src="assets/branding/variants/variant_3_s_curve.png" alt="S-curve"/><br/><sub><b>S-curve</b><br/>Custom NURBS spine</sub></td>
-<td align="center" width="25%"><img src="assets/branding/variants/variant_4_dome.png" alt="Closed dome"/><br/><sub><b>Closed dome</b><br/>BaseBend = 0.95, BendA = R</sub></td>
-</tr>
-</table>
-
----
-
 ## Animation stages
 
 The `LF Anim` schedule routes `T in [0..1]` through eight equal-length, smoothstep-eased stages:

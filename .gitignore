@@ -43,3 +43,6 @@ obj/
 # Lint fixtures are intentionally checked in (they violate STYLE.md on
 # purpose, for testing scripts/lint-csharp.sh). No transient lint output
 # is generated today; reserve space here if any is added later.
+
+# Variant screenshots stay local until polished
+assets/branding/variants/
